@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { initCodeField } from "./heroFx.js";
 
 const GITHUB = "https://github.com/ahmedinsamir43-lab";
 
@@ -192,6 +193,35 @@ function ProjectCard({ p, index }) {
   );
 }
 
+function Hero() {
+  const backdropRef = useRef(null);
+  const canvasRef = useRef(null);
+
+  useEffect(() => initCodeField(backdropRef.current, canvasRef.current), []);
+
+  return (
+    <section className="hero">
+      <div className="hero__backdrop" ref={backdropRef} aria-hidden="true">
+        <canvas ref={canvasRef} />
+      </div>
+
+      <div className="hero__intro">
+        <p className="hero__role" data-fx-clear>Industrial engineer, B.Eng. in mechanical engineering</p>
+        <h1 data-fx-clear data-fx-left>Samir Ahmedin</h1>
+        <p className="hero__lead" data-fx-clear>
+          I bring supply chain and production logistics together with software: tools that automate
+          planning, transport and material flow and make them measurable.
+        </p>
+        <div className="hero__actions" data-fx-clear>
+          <a className="btn btn--primary" href="#projects">View projects</a>
+          <a className="btn" href={GITHUB} target="_blank" rel="noreferrer"><GitHubIcon /> GitHub</a>
+        </div>
+      </div>
+
+    </section>
+  );
+}
+
 export default function App() {
   const [filter, setFilter] = useState("all");
   const shown = projects.filter((p) => filter === "all" || p.tags.includes(filter));
@@ -215,21 +245,7 @@ export default function App() {
       </header>
 
       <main id="top">
-        <section className="hero">
-          <p className="eyebrow reveal-now">Industrial Engineer · B.Eng. Mechanical Engineering</p>
-          <h1 className="reveal-now" style={{ "--delay": "80ms" }}>Samir Ahmedin</h1>
-          <p className="hero__lead reveal-now" style={{ "--delay": "160ms" }}>
-            I bring supply chain and production logistics together with software: tools that automate
-            planning, transport and material flow and make them measurable.
-          </p>
-          <div className="hero__actions reveal-now" style={{ "--delay": "240ms" }}>
-            <a className="btn btn--primary" href="#projects">View projects</a>
-            <a className="btn" href={GITHUB} target="_blank" rel="noreferrer"><GitHubIcon /> GitHub</a>
-          </div>
-          <a href="#projects" className="scroll-hint reveal-now" style={{ "--delay": "400ms" }}>
-            Scroll to see projects <span aria-hidden="true">↓</span>
-          </a>
-        </section>
+        <Hero />
 
         <section id="projects" className="section">
           <div className="section__head" data-reveal>
