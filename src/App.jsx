@@ -4,7 +4,7 @@ const GITHUB = "https://github.com/ahmedinsamir43-lab";
 
 // Optional: your public e-mail address, e.g. "contact@samir-ahmedin.de".
 // If left empty, no e-mail button is shown.
-const CONTACT_EMAIL = "ahmedinsamir43@gmail.com";
+const CONTACT_EMAIL = "samir.ahmedin@gmx.de";
 // Optional: LinkedIn profile URL
 const LINKEDIN = "";
 
