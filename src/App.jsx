@@ -4,7 +4,7 @@ const GITHUB = "https://github.com/ahmedinsamir43-lab";
 
 // Optional: your public e-mail address, e.g. "contact@samir-ahmedin.de".
 // If left empty, no e-mail button is shown.
-const CONTACT_EMAIL = "";
+const CONTACT_EMAIL = "ahmedinsamir43@gmail.com";
 // Optional: LinkedIn profile URL
 const LINKEDIN = "";
 
@@ -207,7 +207,7 @@ export default function App() {
         <nav>
           <a href="#projects">Projects</a>
           <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+          <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
           <a className="nav__icon" href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub">
             <GitHubIcon size={20} />
           </a>
@@ -274,12 +274,11 @@ export default function App() {
         </section>
 
         <section id="contact" className="section contact" data-reveal>
-          <img className="avatar avatar--lg" src="/img/samir.jpg" alt="Samir Ahmedin" width="160" height="160" loading="lazy" />
           <h2>Contact</h2>
           <p>Interested in a project or working together? I look forward to hearing from you.</p>
           <div className="hero__actions">
             {CONTACT_EMAIL && (
-              <a className="btn btn--primary" href={`mailto:${CONTACT_EMAIL}`}>Send an e-mail</a>
+              <a className="btn btn--primary" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             )}
             {LINKEDIN && (
               <a className="btn" href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
