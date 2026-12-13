@@ -22,7 +22,6 @@ const projects = [
     live: "https://route-optimizer-t7az2hr33q-ey.a.run.app/",
     repo: `${GITHUB}/route-optimizer`,
     status: "Live demo",
-    featured: true,
   },
   {
     id: "leitstand",
@@ -65,8 +64,6 @@ const projects = [
     live: null,
     repo: `${GITHUB}/makrivo-ai`,
     status: "In development",
-    featured: true,
-    reverse: true,
   },
 ];
 
@@ -107,7 +104,7 @@ function Arrow() {
 /** Fades elements in as they scroll into view. */
 function useReveal() {
   useEffect(() => {
-    const els = document.querySelectorAll("[data-reveal]");
+    const els = document.querySelectorAll("[data-reveal]:not(.is-visible), [data-stagger]:not(.is-visible)");
     if (!("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("is-visible"));
       return;
@@ -120,7 +117,7 @@ function useReveal() {
             io.unobserve(e.target);
           }
         }),
-      { threshold: 0.12 }
+      { threshold: 0.08 }
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -158,12 +155,7 @@ function PreviewVideo({ src, poster, title }) {
 function ProjectCard({ p, index }) {
   const href = p.live || p.repo;
   return (
-    <article
-      className={`card ${p.featured ? "card--featured" : ""} ${p.reverse ? "card--reverse" : ""}`}
-      id={p.id}
-      data-reveal
-      style={{ "--delay": `${index * 90}ms` }}
-    >
+    <article className="card" id={p.id} style={{ "--i": index }}>
       <a className="card__media" href={href} target="_blank" rel="noreferrer" aria-label={`Open ${p.title}`}>
         <PreviewVideo src={p.video} poster={p.poster} title={p.title} />
         <span className="card__open">
@@ -207,7 +199,10 @@ export default function App() {
   return (
     <>
       <header className="nav">
-        <a href="#top" className="nav__logo">samir-ahmedin.de</a>
+        <a href="#top" className="nav__logo">
+          <img className="nav__avatar" src="/img/samir.jpg" alt="Samir Ahmedin" width="32" height="32" />
+          samir-ahmedin.de
+        </a>
         <nav>
           <a href="#projects">Projects</a>
           <a href="#about">About</a>
@@ -221,10 +216,7 @@ export default function App() {
       <main id="top">
         <section className="hero">
           <p className="eyebrow reveal-now">Industrial Engineer · B.Eng. Mechanical Engineering</p>
-          <div className="hero__title reveal-now" style={{ "--delay": "80ms" }}>
-            <img className="avatar avatar--sm" src="/img/samir.jpg" alt="Samir Ahmedin" width="96" height="96" />
-            <h1>Samir Ahmedin</h1>
-          </div>
+          <h1 className="reveal-now" style={{ "--delay": "80ms" }}>Samir Ahmedin</h1>
           <p className="hero__lead reveal-now" style={{ "--delay": "160ms" }}>
             I bring supply chain and production logistics together with software: tools that automate
             planning, transport and material flow and make them measurable.
@@ -256,9 +248,9 @@ export default function App() {
               </button>
             ))}
           </div>
-          <div className="grid">
+          <div className="grid" key={filter} data-stagger>
             {shown.map((p, i) => (
-              <ProjectCard key={`${filter}-${p.id}`} p={p} index={i} />
+              <ProjectCard key={p.id} p={p} index={i} />
             ))}
           </div>
         </section>
