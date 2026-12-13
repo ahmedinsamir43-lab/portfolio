@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from "react";
+
 const GITHUB = "https://github.com/ahmedinsamir43-lab";
 
 // Optional: your public e-mail address, e.g. "contact@samir-ahmedin.de".
@@ -9,56 +11,70 @@ const LINKEDIN = "";
 const projects = [
   {
     id: "tms",
-    nr: "01",
     title: "TMS & Route Optimizer",
     tagline: "Transport & fleet management",
     description:
       "Dispatcher platform with tour optimization by driving time, distance or total cost. Dashboard, live map, order management, Gantt-based dispatching, automatic daily planning (VRP), control tower and a mobile driver app.",
-    stack: ["FastAPI", "Google OR-Tools", "Next.js", "TypeScript", "Google Cloud Run"],
-    image: "/img/tms.webp",
+    stack: ["FastAPI", "Google OR-Tools", "Next.js", "TypeScript", "Cloud Run"],
+    tags: ["web", "mobile"],
+    video: "/video/tms.mp4",
+    poster: "/video/tms.jpg",
     live: "https://route-optimizer-t7az2hr33q-ey.a.run.app/",
     repo: `${GITHUB}/route-optimizer`,
-    status: "Live-Demo",
+    status: "Live demo",
+    featured: true,
   },
   {
     id: "leitstand",
-    nr: "02",
     title: "Intralogistics Control Center",
     tagline: "Material flow simulation of a pre-assembly line",
     description:
-      "Browser-based discrete-event simulation of an automotive cockpit pre-assembly: plan the hall layout on a grid, simulate line supply via kanban and tugger train, and analyze KPIs such as output, lead time and line stoppages caused by missing parts in real time.",
-    stack: ["React", "TypeScript", "Vite", "Discrete-Event Simulation", "Playwright"],
-    image: "/img/leitstand.webp",
+      "Discrete-event simulation of an automotive cockpit pre-assembly: plan the hall layout, simulate line supply via kanban and tugger train, and track output, lead time and missing-part stoppages live.",
+    stack: ["React", "TypeScript", "Vite", "Simulation"],
+    tags: ["web", "simulation"],
+    video: "/video/leitstand.mp4",
+    poster: "/video/leitstand.jpg",
     live: "https://ahmedinsamir43-lab.github.io/factorytwin/",
     repo: `${GITHUB}/factorytwin`,
-    status: "Live-Demo",
+    status: "Live demo",
   },
   {
     id: "coldchain",
-    nr: "03",
     title: "ColdChain Control",
     tagline: "Cold-chain & routing engine for pharma logistics",
     description:
-      "Demonstrator for GDP-compliant shipments in clinical trials: booking, multi-leg cold chain with hold-time budget, data logger telemetry, predictive alerts, role-based views and a tamper-evident audit trail.",
-    stack: ["Next.js", "TypeScript", "OSRM / OpenStreetMap", "Vitest", "Vercel"],
-    image: "/img/coldchain.webp",
+      "GDP-compliant shipments in clinical trials: booking, multi-leg cold chain with hold-time budget, data logger telemetry, predictive alerts and a tamper-evident audit trail.",
+    stack: ["Next.js", "TypeScript", "OSRM", "Vercel"],
+    tags: ["web"],
+    video: "/video/coldchain.mp4",
+    poster: "/video/coldchain.jpg",
     live: "https://t-pulse-liart.vercel.app/",
     repo: `${GITHUB}/T-Pulse`,
-    status: "Live-Demo",
+    status: "Live demo",
   },
   {
     id: "makrivo",
-    nr: "04",
     title: "MAKRIVO AI",
     tagline: "AI nutrition tracker for Android",
     description:
-      "Mobile app with onboarding and calorie plan, barcode scanner (Open Food Facts), the German food composition database (BLS) and AI photo recognition of meals via Claude Vision. All data stays local in SQLite.",
-    stack: ["React Native", "Expo", "TypeScript", "SQLite", "Cloudflare Worker"],
-    phones: ["/img/makrivo-dashboard.webp", "/img/makrivo-photo.webp"],
+      "Calorie plan, barcode scanner (Open Food Facts) and AI photo recognition of meals via Claude Vision. All data stays local in SQLite.",
+    stack: ["React Native", "Expo", "TypeScript", "SQLite"],
+    tags: ["mobile"],
+    video: "/video/makrivo.mp4",
+    poster: "/video/makrivo.jpg",
     live: null,
     repo: `${GITHUB}/makrivo-ai`,
     status: "In development",
+    featured: true,
+    reverse: true,
   },
+];
+
+const filters = [
+  { id: "all", label: "All" },
+  { id: "web", label: "Web app" },
+  { id: "mobile", label: "Mobile app" },
+  { id: "simulation", label: "Simulation" },
 ];
 
 const skills = [
@@ -88,41 +104,94 @@ function Arrow() {
   );
 }
 
-function ProjectCard({ p }) {
+/** Fades elements in as they scroll into view. */
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll("[data-reveal]");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.12 }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  });
+}
+
+/** Autoplaying, muted, looping preview that only plays while visible. */
+function PreviewVideo({ src, poster, title }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      autoPlay
+      preload="metadata"
+      aria-label={`Preview of ${title}`}
+    />
+  );
+}
+
+function ProjectCard({ p, index }) {
   const href = p.live || p.repo;
   return (
-    <article className={`project ${p.phones ? "project--phones" : ""}`} id={p.id}>
-      <a className="project__media" href={href} target="_blank" rel="noreferrer" aria-label={`Open ${p.title}`}>
-        {p.image && <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" />}
-        {p.phones && (
-          <div className="phones">
-            {p.phones.map((src) => (
-              <img key={src} src={src} alt={`Screenshot of ${p.title}`} loading="lazy" />
-            ))}
-          </div>
-        )}
+    <article
+      className={`card ${p.featured ? "card--featured" : ""} ${p.reverse ? "card--reverse" : ""}`}
+      id={p.id}
+      data-reveal
+      style={{ "--delay": `${index * 90}ms` }}
+    >
+      <a className="card__media" href={href} target="_blank" rel="noreferrer" aria-label={`Open ${p.title}`}>
+        <PreviewVideo src={p.video} poster={p.poster} title={p.title} />
+        <span className="card__open">
+          {p.live ? "Open project" : "View code"} <Arrow />
+        </span>
       </a>
-      <div className="project__body">
-        <div className="project__meta">
-          <span className="project__nr">{p.nr}</span>
-          <span className={`badge ${p.live ? "badge--live" : ""}`}>{p.status}</span>
+      <div className="card__body">
+        <div className="card__meta">
+          <span className={`badge ${p.live ? "badge--live" : ""}`}>
+            {p.live && <i className="dot" />} {p.status}
+          </span>
         </div>
         <h3>{p.title}</h3>
-        <p className="project__tagline">{p.tagline}</p>
-        <p className="project__desc">{p.description}</p>
+        <p className="card__tagline">{p.tagline}</p>
+        <p className="card__desc">{p.description}</p>
         <ul className="stack">
           {p.stack.map((s) => (
             <li key={s}>{s}</li>
           ))}
         </ul>
-        <div className="project__actions">
+        <div className="card__actions">
           {p.live && (
             <a className="btn btn--primary" href={p.live} target="_blank" rel="noreferrer">
               Open project <Arrow />
             </a>
           )}
           <a className="btn" href={p.repo} target="_blank" rel="noreferrer">
-            <GitHubIcon /> Code on GitHub
+            <GitHubIcon /> Code
           </a>
         </div>
       </div>
@@ -131,6 +200,10 @@ function ProjectCard({ p }) {
 }
 
 export default function App() {
+  const [filter, setFilter] = useState("all");
+  const shown = projects.filter((p) => filter === "all" || p.tags.includes(filter));
+  useReveal();
+
   return (
     <>
       <header className="nav">
@@ -139,47 +212,56 @@ export default function App() {
           <a href="#projects">Projects</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
-          <a className="nav__icon" href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><GitHubIcon size={20} /></a>
+          <a className="nav__icon" href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub">
+            <GitHubIcon size={20} />
+          </a>
         </nav>
       </header>
 
       <main id="top">
         <section className="hero">
-          <p className="eyebrow">Industrial Engineer · B.Eng. Mechanical Engineering</p>
-          <h1>Samir Ahmedin</h1>
-          <p className="hero__lead">
+          <p className="eyebrow reveal-now">Industrial Engineer · B.Eng. Mechanical Engineering</p>
+          <h1 className="reveal-now" style={{ "--delay": "80ms" }}>Samir Ahmedin</h1>
+          <p className="hero__lead reveal-now" style={{ "--delay": "160ms" }}>
             I bring supply chain and production logistics together with software: tools that automate
             planning, transport and material flow and make them measurable.
           </p>
-          <div className="hero__actions">
+          <div className="hero__actions reveal-now" style={{ "--delay": "240ms" }}>
             <a className="btn btn--primary" href="#projects">View projects</a>
             <a className="btn" href={GITHUB} target="_blank" rel="noreferrer"><GitHubIcon /> GitHub</a>
           </div>
-          <ul className="hero__index">
-            {projects.map((p) => (
-              <li key={p.id}>
-                <a href={`#${p.id}`}>
-                  <span>{p.nr}</span> {p.title}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <a href="#projects" className="scroll-hint reveal-now" style={{ "--delay": "400ms" }}>
+            Scroll to see projects <span aria-hidden="true">↓</span>
+          </a>
         </section>
 
         <section id="projects" className="section">
-          <div className="section__head">
-            <h2>Projects</h2>
+          <div className="section__head" data-reveal>
+            <h2>Selected projects</h2>
             <p>Applications I built across logistics, production and mobile, all with simulated data and open source code.</p>
           </div>
-          <div className="projects">
-            {projects.map((p) => (
-              <ProjectCard key={p.id} p={p} />
+          <div className="filters" role="tablist" aria-label="Filter projects" data-reveal>
+            {filters.map((f) => (
+              <button
+                key={f.id}
+                role="tab"
+                aria-selected={filter === f.id}
+                className={`filter ${filter === f.id ? "is-active" : ""}`}
+                onClick={() => setFilter(f.id)}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+          <div className="grid">
+            {shown.map((p, i) => (
+              <ProjectCard key={`${filter}-${p.id}`} p={p} index={i} />
             ))}
           </div>
         </section>
 
-        <section id="about" className="section profile">
-          <div className="section__head">
+        <section id="about" className="section">
+          <div className="section__head" data-reveal>
             <h2>About</h2>
             <p>
               Industrial engineer (B.Eng., focus on mechanical engineering) from Berliner Hochschule für
@@ -188,14 +270,14 @@ export default function App() {
               production supply.
             </p>
           </div>
-          <ul className="skills">
+          <ul className="skills" data-reveal>
             {skills.map((s) => (
               <li key={s}>{s}</li>
             ))}
           </ul>
         </section>
 
-        <section id="contact" className="section contact">
+        <section id="contact" className="section contact" data-reveal>
           <h2>Contact</h2>
           <p>Interested in a project or working together? I look forward to hearing from you.</p>
           <div className="hero__actions">
