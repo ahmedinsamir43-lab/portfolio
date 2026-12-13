@@ -25,16 +25,16 @@ const projects = [
   },
   {
     id: "leitstand",
-    title: "Intralogistics Control Center",
-    tagline: "Material flow simulation of a pre-assembly line",
+    title: "Intralogistics Control Room",
+    tagline: "Control center for a warehouse & material flow",
     description:
-      "Discrete-event simulation of an automotive cockpit pre-assembly: plan the hall layout, simulate line supply via kanban and tugger train, and track output, lead time and missing-part stoppages live.",
-    stack: ["React", "TypeScript", "Vite", "Simulation"],
+      "Control room for an intralogistics area: plant layout with traffic-light status and bottleneck detection, KPI system for conveyor and storage utilization, KPI fact sheets, shift report and a JSON data interface for measurements, incidents and master data.",
+    stack: ["JavaScript", "HTML/CSS", "SVG", "JSON API", "GitHub Pages"],
     tags: ["web", "simulation"],
     video: "/video/leitstand.mp4",
     poster: "/video/leitstand.jpg",
-    live: "https://ahmedinsamir43-lab.github.io/factorytwin/",
-    repo: `${GITHUB}/factorytwin`,
+    live: "https://ahmedinsamir43-lab.github.io/leitstand-intralogistik/",
+    repo: `${GITHUB}/leitstand-intralogistik`,
     status: "Live demo",
   },
   {
@@ -63,7 +63,8 @@ const projects = [
     poster: "/video/makrivo.jpg",
     live: null,
     repo: `${GITHUB}/makrivo-ai`,
-    status: "In development",
+    status: "In daily use",
+    inUse: true,
   },
 ];
 
@@ -164,8 +165,8 @@ function ProjectCard({ p, index }) {
       </a>
       <div className="card__body">
         <div className="card__meta">
-          <span className={`badge ${p.live ? "badge--live" : ""}`}>
-            {p.live && <i className="dot" />} {p.status}
+          <span className={`badge ${p.live || p.inUse ? "badge--live" : ""}`}>
+            {(p.live || p.inUse) && <i className="dot" />} {p.status}
           </span>
         </div>
         <h3>{p.title}</h3>
