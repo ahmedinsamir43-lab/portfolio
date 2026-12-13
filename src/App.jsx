@@ -221,7 +221,10 @@ export default function App() {
       <main id="top">
         <section className="hero">
           <p className="eyebrow reveal-now">Industrial Engineer · B.Eng. Mechanical Engineering</p>
-          <h1 className="reveal-now" style={{ "--delay": "80ms" }}>Samir Ahmedin</h1>
+          <div className="hero__title reveal-now" style={{ "--delay": "80ms" }}>
+            <img className="avatar avatar--sm" src="/img/samir.jpg" alt="Samir Ahmedin" width="96" height="96" />
+            <h1>Samir Ahmedin</h1>
+          </div>
           <p className="hero__lead reveal-now" style={{ "--delay": "160ms" }}>
             I bring supply chain and production logistics together with software: tools that automate
             planning, transport and material flow and make them measurable.
@@ -278,6 +281,7 @@ export default function App() {
         </section>
 
         <section id="contact" className="section contact" data-reveal>
+          <img className="avatar avatar--lg" src="/img/samir.jpg" alt="Samir Ahmedin" width="160" height="160" loading="lazy" />
           <h2>Contact</h2>
           <p>Interested in a project or working together? I look forward to hearing from you.</p>
           <div className="hero__actions">
