@@ -57,7 +57,7 @@ const projects = [
     title: "dayplanner",
     tagline: "Day planner with to-do list & timeboxing",
     description:
-      "Plan days and weeks as a to-do list or in time blocks: tasks are dragged into the week calendar and taken times are avoided. Work and private spaces, calendar import from screenshots or .ics files and Notion-style collections. Works offline, all data stays in the browser.",
+      "Plan days and weeks as a to-do list or in time blocks: tasks are dragged into the week calendar and taken times are avoided. Work and private spaces, calendar import from screenshots or .ics files and Notion-style collections. Works offline, all data stays in the browser. Currently a beta that is still being tested.",
     stack: ["Next.js", "TypeScript", "IndexedDB", "PWA", "Tesseract.js"],
     tags: ["web"],
     video: "/video/dayplanner.mp4",
@@ -65,7 +65,7 @@ const projects = [
     // Hosted on this site: the static build of the day-planner repo in public/dayplanner.
     live: "/dayplanner/",
     repo: `${GITHUB}/day-planner`,
-    status: "Live demo",
+    status: "Beta · live demo",
   },
   {
     id: "makrivo",
