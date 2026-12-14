@@ -53,6 +53,21 @@ const projects = [
     status: "Live demo",
   },
   {
+    id: "dayplanner",
+    title: "dayplanner",
+    tagline: "Day planner with to-do list & timeboxing",
+    description:
+      "Plan days and weeks as a to-do list or in time blocks: tasks are dragged into the week calendar and taken times are avoided. Work and private spaces, calendar import from screenshots or .ics files and Notion-style collections. Works offline, all data stays in the browser.",
+    stack: ["Next.js", "TypeScript", "IndexedDB", "PWA", "Tesseract.js"],
+    tags: ["web"],
+    video: "/video/dayplanner.mp4",
+    poster: "/video/dayplanner.jpg",
+    // Hosted on this site: the static build of the day-planner repo in public/dayplanner.
+    live: "/dayplanner/",
+    repo: `${GITHUB}/day-planner`,
+    status: "Live demo",
+  },
+  {
     id: "makrivo",
     title: "MAKRIVO AI",
     tagline: "AI nutrition tracker for Android",
@@ -250,7 +265,7 @@ export default function App() {
         <section id="projects" className="section">
           <div className="section__head" data-reveal>
             <h2>Selected projects</h2>
-            <p>Applications I built across logistics, production and mobile, all with simulated data and open source code.</p>
+            <p>Applications I built across logistics, production, planning and mobile, all with simulated data and open source code.</p>
           </div>
           <div className="filters" role="tablist" aria-label="Filter projects" data-reveal>
             {filters.map((f) => (

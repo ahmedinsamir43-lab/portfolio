@@ -1,0 +1,6 @@
+:HL["/dayplanner/_next/static/chunks/42jwxhdn402sk.css","style"]
+:HC["/",""]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"collections","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"app","h":96,"c":"$Q2"}]]
+0:{"b":"xH6A8jH2s0Khcx-aRy25R","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
